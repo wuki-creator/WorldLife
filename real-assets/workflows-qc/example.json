@@ -1,0 +1,31 @@
+{
+  "platform": "spatial-cite",
+  "mode": "analysis",
+  "method": "paired_retention",
+  "provenance": {
+    "sample_id": "DEMO-A",
+    "asset_version": "illustration-v1",
+    "analysis_unit": "20um spatial barcode",
+    "source_pipeline": "synthetic counts"
+  },
+  "parameters": {
+    "candidates_a": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "candidates_b": [
+      "A1",
+      "A2",
+      "A4"
+    ],
+    "passed_a": [
+      "A1",
+      "A3"
+    ],
+    "passed_b": [
+      "A1",
+      "A4"
+    ]
+  }
+}

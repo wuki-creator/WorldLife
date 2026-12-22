@@ -1,0 +1,12 @@
+﻿__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+.venv/
+.worldlife-runtime/
+node_modules/
+cache/
+*.log
+*.pt
+*.safetensors

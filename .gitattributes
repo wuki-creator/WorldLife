@@ -1,0 +1,6 @@
+real-assets/morph-loop/*.dat binary
+real-assets/morph-loop/loop.json -text
+*.gz binary
+*.npz binary
+*.png binary
+*.sh text eol=lf

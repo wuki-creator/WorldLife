@@ -1,0 +1,606 @@
+{
+  "version": "Spatial-QC-2.0",
+  "validatedReferences": {},
+  "refs": {
+    "miti": [
+      "MITI 组织成像元数据",
+      "https://www.nature.com/articles/s41592-022-01415-4"
+    ],
+    "ome": [
+      "OME-TIFF 规范",
+      "https://ome-model.readthedocs.io/en/latest/ome-tiff/specification.html"
+    ],
+    "dicom": [
+      "DICOM PS3.15 保密配置",
+      "https://dicom.nema.org/medical/dicom/current/output/html/part15.html"
+    ],
+    "bids": [
+      "BIDS MRI 元数据",
+      "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/magnetic-resonance-imaging-data.html"
+    ],
+    "sdrf": [
+      "SDRF-Proteomics 样本与采集映射",
+      "https://sdrf.quantms.org/specification.html"
+    ],
+    "mex": [
+      "Cell Ranger 特征与条码矩阵",
+      "https://www.10xgenomics.com/support/software/cell-ranger/latest/analysis/cr-outputs-mex-matrices"
+    ],
+    "arc": [
+      "Cell Ranger ARC 输出",
+      "https://www.10xgenomics.com/support/software/cell-ranger-arc/2.0/tutorials/running-pipelines/single-library-analysis"
+    ],
+    "vis": [
+      "Space Ranger 4.0 鼠脑示例与指标",
+      "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/space-ranger-web-summary"
+    ],
+    "saw": [
+      "SAW 8.2 组织内统计",
+      "https://stereotoolss-organization.gitbook.io/saw-user-manual-v8.2/analysis/outputs/matrices"
+    ],
+    "warp": [
+      "Broad WARP Slide-seq",
+      "https://broadinstitute.github.io/warp/docs/Pipelines/SlideSeq_Pipeline/README"
+    ],
+    "slide": [
+      "Stickels 等 Slide-seqV2 原始实验",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8606189/"
+    ],
+    "xoa": [
+      "Xenium XOA 2.0 指标与告警",
+      "https://www.10xgenomics.com/support/software/xenium-onboard-analysis/2.0/analysis/xoa-output-analysis-summary"
+    ],
+    "cos": [
+      "Bruker AtoMx 分析指南",
+      "https://brukerspatialbiology.com/blog/tips-when-performing-cosmx-data-analysis-with-atomx-sip/"
+    ],
+    "cosdata": [
+      "CosMx 人肝公开样本",
+      "https://www.brukerspatialbiology.com/wp-content/uploads/2023/01/LiverPublicDataRelease.html"
+    ],
+    "tumor": [
+      "人肿瘤切片四平台比较",
+      "https://www.nature.com/articles/s41467-025-64292-3"
+    ],
+    "seqbench": [
+      "测序型空间转录组跨平台基准",
+      "https://www.nature.com/articles/s41592-024-02325-3"
+    ],
+    "cite": [
+      "Liu 等 Spatial-CITE-seq",
+      "https://www.nature.com/articles/s41587-023-01676-0"
+    ],
+    "atac": [
+      "Deng 等空间 ATAC",
+      "https://www.nature.com/articles/s41586-022-05094-1"
+    ],
+    "seurat": [
+      "Seurat 多模态操作",
+      "https://satijalab.org/seurat/articles/multimodal_vignette.html"
+    ],
+    "signac": [
+      "Signac 方法",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9255697/"
+    ],
+    "registration": [
+      "ANHIR 独立标志点配准评测",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7584382/"
+    ],
+    "joint": [
+      "同切片表观组与转录组共测",
+      "https://www.nature.com/articles/s41586-023-05795-1"
+    ],
+    "multiassay2024": [
+      "You 等 · 11 种空间转录技术基准比较",
+      "https://doi.org/10.1038/s41592-024-02325-3"
+    ],
+    "matchedTumor": [
+      "人肿瘤同区域四平台比较",
+      "https://doi.org/10.1038/s41467-025-64292-3"
+    ],
+    "exactBinomial": [
+      "NIST · 单侧精确二项置信限",
+      "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm"
+    ]
+  },
+  "routes": {
+    "visium_hd": {
+      "software": "Space Ranger",
+      "scope": "探针型 Visium HD · 组织内 8 µm bin",
+      "metrics": [
+        "umi8",
+        "tissueReads"
+      ],
+      "refs": [
+        "vis",
+        "tumor"
+      ],
+      "benchmark": "10x 的 v4.0 鼠脑示例可核对统计口径。独立人肿瘤四平台研究可按组织、化学和 bin 尺度分层比较。"
+    },
+    "stereo_seq": {
+      "software": "SAW",
+      "scope": "同芯片化学 · 组织内 bin50",
+      "metrics": [
+        "tissueMid",
+        "binGenes"
+      ],
+      "refs": [
+        "saw",
+        "tumor"
+      ],
+      "benchmark": "按 SAW 8.2 核对 tissuecut.stat。人肿瘤四平台研究含 Stereo-seq，比较时须锁定芯片版本、掩膜、bin 尺度及深度。"
+    },
+    "slide_seq_v2": {
+      "software": "Broad WARP Slide-seq",
+      "scope": "Slide-seq V2 · 同 puck 协议及组织 ROI",
+      "metrics": [
+        "beadUmi",
+        "beadMap"
+      ],
+      "refs": [
+        "warp",
+        "slide",
+        "seqbench"
+      ],
+      "benchmark": "Stickels 等在 E12.5 小鼠胚胎测得 V2 每 bead 中位数 550 UMI，原 Slide-seq 为 59。复现时另核对组织范围和零计数处理。"
+    },
+    "xenium": {
+      "software": "Xenium Onboard Analysis",
+      "scope": "同 RNA 面板、组织处理和分割版本",
+      "metrics": [
+        "q20",
+        "xneg"
+      ],
+      "refs": [
+        "xoa",
+        "tumor"
+      ],
+      "benchmark": "Xenium Onboard Analysis 2.0 将每细胞、每阴性对照探针计数高于 0.025 标记为背景升高。Q20 用于筛选转录本事件。跨样本比较须匹配 RNA 面板和分割版本。"
+    },
+    "cosmx": {
+      "software": "AtoMx SIP",
+      "scope": "同 RNA 面板、FOV 过滤策略及分割版本",
+      "metrics": [
+        "cneg",
+        "fov"
+      ],
+      "refs": [
+        "cos",
+        "cosdata",
+        "tumor"
+      ],
+      "benchmark": "Bruker 公开的人肝 FFPE 数据包含正常肝组织与肝癌组织，可按视野（FOV）复核计数与背景。人肿瘤四平台研究提供共同靶标的对照，分析时须分别统计阴性码和阴性探针。"
+    },
+    "atac_fragments": {
+      "software": "Signac",
+      "scope": "同组织、分辨率、深度及 peak 集",
+      "metrics": [
+        "frag",
+        "frip",
+        "coord"
+      ],
+      "refs": [
+        "signac",
+        "atac"
+      ],
+      "benchmark": "GSE171943 提供空间 ATAC 基准。20 µm 像素的小鼠脑与人扁桃体每像素唯一片段中位数分别为 7,647 和 14,939。"
+    },
+    "atac_matrix": {
+      "software": "Signac",
+      "scope": "同组织、分辨率、深度及 peak 集",
+      "metrics": [
+        "frag",
+        "frip",
+        "coord"
+      ],
+      "refs": [
+        "signac",
+        "atac"
+      ],
+      "benchmark": "GSE171943 提供空间 ATAC 基准。20 µm 像素的小鼠脑与人扁桃体每像素唯一片段中位数分别为 7,647 和 14,939。"
+    },
+    "atac_signal": {
+      "software": "Signac",
+      "scope": "同组织、分辨率、深度及 peak 集",
+      "metrics": [
+        "frag",
+        "frip",
+        "coord"
+      ],
+      "refs": [
+        "signac",
+        "atac"
+      ],
+      "benchmark": "GSE171943 提供空间 ATAC 基准。20 µm 像素的小鼠脑与人扁桃体每像素唯一片段中位数分别为 7,647 和 14,939。"
+    },
+    "cite_rna_adt": {
+      "software": "Seurat",
+      "scope": "同组织、面板、有效 spot 尺度和同切片条码",
+      "metrics": [
+        "rna",
+        "adt",
+        "paired"
+      ],
+      "refs": [
+        "seurat",
+        "cite",
+        "joint"
+      ],
+      "benchmark": "GSE213264 人扁桃体平均每像素检出 2,079 个基因、239 种蛋白。GSE205055 适于核对同切片表观组与 RNA 的匹配设计。"
+    },
+    "cite_joint": {
+      "software": "Seurat",
+      "scope": "同组织、面板、有效 spot 尺度和同切片条码",
+      "metrics": [
+        "rna",
+        "adt",
+        "paired"
+      ],
+      "refs": [
+        "seurat",
+        "cite",
+        "joint"
+      ],
+      "benchmark": "GSE213264 人扁桃体平均每像素检出 2,079 个基因、239 种蛋白。GSE205055 适于核对同切片表观组与 RNA 的匹配设计。"
+    },
+    "cite_imaging": {
+      "software": "Seurat",
+      "scope": "同组织、面板、有效 spot 尺度和同切片条码",
+      "metrics": [
+        "rna",
+        "adt",
+        "paired",
+        "tre"
+      ],
+      "refs": [
+        "seurat",
+        "cite",
+        "joint"
+      ],
+      "benchmark": "GSE213264 人扁桃体平均每像素检出 2,079 个基因、239 种蛋白。GSE205055 适于核对同切片表观组与 RNA 的匹配设计。"
+    }
+  },
+  "metrics": {
+    "umi8": {
+      "name": "组织内 8 µm bin 平均 UMI",
+      "unit": "UMI/bin",
+      "dir": "high",
+      "method": "组织内 8 µm bin 的 UMI 总数 ÷ 同范围 bin 数。",
+      "source": "Space Ranger web_summary.html / binned_outputs",
+      "ref": "vis"
+    },
+    "tissueReads": {
+      "name": "组织内有效比对 reads",
+      "unit": "%",
+      "dir": "high",
+      "method": "组织关联条码的有效比对 reads ÷ 有效条码且可靠比对到探针集的 reads × 100。",
+      "source": "Space Ranger web_summary.html",
+      "ref": "vis"
+    },
+    "tissueMid": {
+      "name": "组织内 MID",
+      "unit": "%",
+      "dir": "high",
+      "method": "组织区域 MID ÷ 全芯片 MID × 100。",
+      "source": "SAW tissuecut.stat",
+      "ref": "saw"
+    },
+    "binGenes": {
+      "name": "组织内每 bin 检出基因中位数",
+      "unit": "基因/bin",
+      "dir": "high",
+      "method": "在预先选定的 binN 上，取组织内各 bin 非零基因数的中位数，冻结 binN 和物理尺寸。",
+      "source": "SAW tissuecut.stat · Median gene type per spot (binN)",
+      "ref": "saw"
+    },
+    "beadUmi": {
+      "name": "组织区域每 bead UMI 中位数",
+      "unit": "UMI/bead",
+      "dir": "high",
+      "method": "对预先圈定组织内全部已定位 bead 汇总原始矩阵列和，含零计数，再取中位数。记录 ROI 和阵列版本。",
+      "source": "WARP count matrix、puck 坐标及 ROI",
+      "ref": "warp"
+    },
+    "beadMap": {
+      "name": "bead 坐标唯一匹配率",
+      "unit": "%",
+      "dir": "high",
+      "method": "矩阵中恰有一个有效坐标的 bead 数 ÷ 矩阵全部唯一 bead 数 × 100。",
+      "source": "WARP 条码和位置表",
+      "ref": "warp"
+    },
+    "q20": {
+      "name": "基因转录本 Q20 比例",
+      "unit": "%",
+      "dir": "high",
+      "method": "基因靶标中 Q-score ≥20 的事件数 ÷ 筛选前全部基因靶标事件数 × 100。排除控制项。",
+      "source": "XOA transcripts 文件（含低 Q 事件）",
+      "ref": "xoa"
+    },
+    "xneg": {
+      "name": "每细胞每阴性对照探针计数",
+      "unit": "计数/探针/细胞",
+      "dir": "low",
+      "method": "读取 XOA 同名阴性探针指标，固定面板、细胞分割和质控版本。",
+      "source": "XOA analysis_summary.html",
+      "ref": "xoa"
+    },
+    "cneg": {
+      "name": "平均每细胞阴性探针计数",
+      "unit": "计数/细胞",
+      "dir": "low",
+      "method": "纳入细胞的阴性探针总计数 ÷ 纳入细胞数。排除系统阴性码，记录细胞清单和面板大小。",
+      "source": "AtoMx 分细胞原始计数和 panel 注释",
+      "ref": "cos"
+    },
+    "fov": {
+      "name": "有效 FOV 比例",
+      "unit": "%",
+      "dir": "high",
+      "method": "通过预设视野 QC 的 FOV 数 ÷ 原始采集 FOV 数 × 100。分母含被排除的视野。",
+      "source": "AtoMx FOV QC 与原始采集清单",
+      "ref": "cos"
+    },
+    "frag": {
+      "name": "每 spot 唯一片段中位数",
+      "unit": "片段/spot",
+      "dir": "high",
+      "method": "组织内各 spot 去重且有效定位的片段数取中位数。",
+      "source": "fragments 与组织坐标或同批上游报告",
+      "ref": "atac"
+    },
+    "frip": {
+      "name": "组织内片段落峰率",
+      "unit": "%",
+      "dir": "high",
+      "method": "与冻结 peak 集重叠的唯一片段 ÷ 组织内全部合格唯一片段 × 100，每个片段只计一次。",
+      "source": "fragments、peak BED、参考组装",
+      "ref": "signac"
+    },
+    "coord": {
+      "name": "空间条码坐标唯一匹配率",
+      "unit": "%",
+      "dir": "high",
+      "method": "可唯一定位的观测条码数 ÷ 全部观测条码数 × 100。",
+      "source": "空间坐标映射表与矩阵索引",
+      "ref": "signac"
+    },
+    "rna": {
+      "name": "组织内平均检出基因数",
+      "unit": "基因/spot",
+      "dir": "high",
+      "method": "对预定义组织内已配对 spot，计算每个 spot 非零 RNA 基因数，再取算术平均。",
+      "source": "RNA 原始矩阵及组织内条码清单",
+      "ref": "cite"
+    },
+    "adt": {
+      "name": "组织内平均检出蛋白数",
+      "unit": "蛋白/spot",
+      "dir": "high",
+      "method": "同一批已配对 spot，取各 spot 非零抗体靶标数的平均，排除对照。记录 panel。",
+      "source": "ADT 原始矩阵及面板文件",
+      "ref": "cite"
+    },
+    "paired": {
+      "name": "双模态条码配对率",
+      "unit": "%",
+      "dir": "high",
+      "method": "预定义组织范围内，有效 RNA 与 ADT 唯一条码交集 ÷ 并集 × 100。分母在交集筛选之前冻结。",
+      "source": "两侧过滤前条码清单和组织坐标",
+      "ref": "seurat"
+    },
+    "tre": {
+      "name": "独立标志点配准误差 P95",
+      "unit": "µm",
+      "dir": "low",
+      "method": "对未参与拟合的对应标志点计算物理坐标欧氏距离，取第 95 百分位，保存点数、像素尺度和变换。",
+      "source": "图像变换及独立标志点配对清单",
+      "ref": "registration"
+    },
+    "binCounts": {
+      "name": "QC 前每格分子计数中位数",
+      "unit": "计数/bin",
+      "dir": "high",
+      "source": "QC 输入计数矩阵",
+      "method": "QC 前每格分子计数中位数，同组织、同测序深度、同粒度及掩膜比较。",
+      "ref": "multiassay2024"
+    },
+    "binFeatures": {
+      "name": "QC 前每格检出基因数中位数",
+      "unit": "基因/bin",
+      "dir": "high",
+      "source": "QC 输入计数矩阵",
+      "method": "QC 前每格检出基因数中位数，同组织、同测序深度、同粒度及掩膜比较。",
+      "ref": "multiassay2024"
+    }
+  },
+  "fixtures": {
+    "visium_hd": [
+      [
+        220,
+        180,
+        260
+      ],
+      [
+        76,
+        65,
+        80
+      ]
+    ],
+    "stereo_seq": [
+      [
+        72,
+        65,
+        80
+      ],
+      [
+        110,
+        120,
+        180
+      ]
+    ],
+    "slide_seq_v2": [
+      [
+        505,
+        360,
+        590
+      ],
+      [
+        99,
+        96,
+        99.5
+      ]
+    ],
+    "xenium": [
+      [
+        94,
+        85,
+        95
+      ],
+      [
+        0.012,
+        0.03,
+        0.01
+      ]
+    ],
+    "cosmx": [
+      [
+        0.6,
+        1.2,
+        0.5
+      ],
+      [
+        96,
+        88,
+        98
+      ]
+    ],
+    "atac_fragments": [
+      [
+        7500,
+        5000,
+        8500
+      ],
+      [
+        41,
+        30,
+        45
+      ],
+      [
+        99,
+        95,
+        99.5
+      ]
+    ],
+    "atac_matrix": [
+      [
+        null,
+        5000,
+        8500
+      ],
+      [
+        null,
+        30,
+        45
+      ],
+      [
+        97,
+        95,
+        99.5
+      ]
+    ],
+    "atac_signal": [
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "cite_rna_adt": [
+      [
+        1800,
+        1200,
+        2100
+      ],
+      [
+        189,
+        140,
+        220
+      ],
+      [
+        96,
+        90,
+        98
+      ]
+    ],
+    "cite_joint": [
+      [
+        1800,
+        1200,
+        2100
+      ],
+      [
+        189,
+        140,
+        220
+      ],
+      [
+        96,
+        90,
+        98
+      ]
+    ],
+    "cite_imaging": [
+      [
+        1800,
+        1200,
+        2100
+      ],
+      [
+        189,
+        140,
+        220
+      ],
+      [
+        96,
+        90,
+        98
+      ],
+      [
+        3.5,
+        6,
+        3
+      ]
+    ]
+  },
+  "gates": {
+    "run": "主软件运行或厂商同批运行凭证",
+    "identity": "样本、软件输出与版本一致",
+    "space": "坐标、尺度和索引可追溯",
+    "controls": "协议要求的对照已通过",
+    "modalities": "本用途所需模态和输入齐全"
+  },
+  "gateOverrides": {
+    "atac_matrix": {
+      "run": null
+    },
+    "atac_signal": {
+      "run": null,
+      "modalities": false
+    }
+  },
+  "matrixMetrics": [
+    "binCounts",
+    "binFeatures"
+  ]
+}
